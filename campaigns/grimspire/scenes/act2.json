@@ -1,0 +1,378 @@
+{
+  "cart-chase": {
+    "act": 2, "title": "The King's Road", "art": "art/road.svg",
+    "text": [
+      "The cart tracks are fresh and the mud is deep. After an hour of squelching you hear it: a rattling, bouncing goblin cart, lit by a single swinging lantern, and a very loud goblin singing about crumpets.",
+      "It's going uphill. Slowly. You could catch it."
+    ],
+    "choices": [
+      { "text": "Leap onto the back of the cart", "check": { "stat": "DEX", "beat": 13 },
+        "passText": "You land among a pile of crates marked CAKE.", "failText": "You land face-first in the mud as the cart wobbles off the road.",
+        "pass": "cart-fight", "fail": "cart-crash" },
+      { "text": "Shoot out the lantern", "needs": { "hero": "snorri" }, "check": { "stat": "DEX", "beat": 12 },
+        "passText": "One arrow. Darkness. The cart rolls gently into a ditch.", "failText": "You hit a crate of cake. It explodes delightfully.",
+        "pass": "cart-fight", "fail": "cart-crash" },
+      { "text": "Shout “FREE CRUMPETS!”", "goto": "cart-fight", "after": "The cart stops dead. Goblins look around hopefully. Then they see you." }
+    ]
+  },
+
+  "cart-fight": {
+    "act": 2, "title": "Battle on the Cart", "art": "art/road.svg",
+    "text": ["The cart lurches to a halt and goblins pile out, waving forks."],
+    "combat": {
+      "enemies": ["goblin-driver", "goblin", "goblin"],
+      "win": "cart-loot", "winText": "The goblins flee into the hedges, leaving the cart behind."
+    }
+  },
+
+  "cart-loot": {
+    "act": 2, "title": "The Cart", "art": "art/road.svg",
+    "text": [
+      "The cart is full of party supplies: crates of cake ingredients, forty paper hats, a banner that says HAPPY BIRTHD, and a delivery note.",
+      "“For the Baron's party. Guests expected: as usual.” Someone has added a sad face."
+    ],
+    "onEnter": [{ "item": "healing-draught" }, { "gold": "2d6" }, { "flag": "heard_birthday" }],
+    "choices": [{ "text": "Take what's useful and press on into the woods", "goto": "woods-edge" }]
+  },
+
+  "cart-crash": {
+    "act": 2, "title": "In the Ditch", "art": "art/road.svg",
+    "text": [
+      "The cart rattles away over the hill, singing goblin and all. You pick yourselves out of the ditch, covered in mud and, for some reason, icing.",
+      "The road ahead disappears into a dark wood that is, very faintly, whispering."
+    ],
+    "onEnter": [{ "damage": "d4", "to": "all" }],
+    "choices": [{ "text": "Into the woods", "goto": "woods-edge" }]
+  },
+
+  "sewers": {
+    "act": 2, "title": "The Old Sewers", "art": "art/sewer.svg",
+    "text": [
+      "The sewers of Grimsby-under-Spire are old, damp and smell exactly how you'd expect. Your lantern shows tunnels branching in every direction.",
+      "From somewhere ahead comes the sound of hundreds of tiny voices… debating?"
+    ],
+    "choices": [
+      { "text": "Follow the tracks and the airflow", "needs": { "talent": "nature" }, "goto": "sewer-parliament", "after": "Snorri sniffs the air. “Left. Then left. Then a bit left.” Kevin agrees." },
+      { "text": "Follow the tunnel markings", "needs": { "talent": "lockpick" }, "goto": "sewer-parliament", "after": "Dave spots the maintenance codes. “Every tunnel is numbered. Of course they are. Beautiful.”" },
+      { "text": "Guess the way", "check": { "stat": "INT", "beat": 14 },
+        "passText": "You follow the voices.", "failText": "You follow the voices straight into an ambush.",
+        "pass": "sewer-parliament", "fail": "sewer-fight" }
+    ]
+  },
+
+  "sewer-parliament": {
+    "act": 2, "title": "The Rat Parliament", "art": "art/sewer.svg",
+    "text": [
+      "In a vaulted chamber, hundreds of rats sit in neat rows, squeaking at each other. On a throne made from an old bucket sit three rats with their tails knotted together, all wearing one tiny crown: the Rat King.",
+      "“Order! ORDER!” squeaks the King. “Strangers in the chamber! State your business or be bitten!”"
+    ],
+    "choices": [
+      { "text": "Address the Parliament", "check": { "stat": "CHA", "beat": 13 },
+        "passText": "Your speech gets a standing ovation, which with rats is mostly just tails.", "failText": "You are heckled, then bitten.",
+        "pass": "sewer-exit", "fail": "sewer-fight" },
+      { "text": "Offer the Parliament some cheese and onion crisps", "secret": { "hero": "glorp" }, "goto": "sewer-exit",
+        "after": "Glorp produces four bags of crisps from somewhere inside himself. The motion to let you pass is carried unanimously." },
+      { "text": "Raise a turnip and claim it as your ambassador", "secret": { "hero": "mortimer" }, "goto": "sewer-exit",
+        "after": "The undead turnip is welcomed as a foreign dignitary. You are waved through." },
+      { "text": "Attack the Rat King", "goto": "sewer-fight" }
+    ]
+  },
+
+  "sewer-fight": {
+    "act": 2, "title": "Rats!", "art": "art/sewer.svg",
+    "text": ["Squeaking furiously, rats pour out of every pipe."],
+    "combat": {
+      "enemies": ["rat-king", "sewer-rat", "sewer-rat"],
+      "win": "sewer-exit", "winText": "The Rat King flees, all three heads arguing about whose fault it was."
+    }
+  },
+
+  "sewer-exit": {
+    "act": 2, "title": "Daylight", "art": "art/sewer.svg",
+    "text": [
+      "A rusty ladder leads up through a grate into fresh, cold air. You climb out on a hillside, right beside a stone bridge over a deep gorge.",
+      "Something large is sleeping under it. Something large is waking up."
+    ],
+    "onEnter": [{ "gold": "d6", "log": "You find some coins in the grate." }],
+    "choices": [{ "text": "Approach the bridge", "goto": "bridge" }]
+  },
+
+  "ferry": {
+    "act": 2, "title": "Old Wet Pete's Ferry", "art": "art/river.svg",
+    "text": [
+      "Old Wet Pete is a man made mostly of beard and seawater, and his ferry is a man made mostly of beard and seawater too. No, sorry, it's a boat. It's just very damp.",
+      "He sings shanties as he poles you upstream. Halfway, the singing stops. “Ah,” says Pete. “Gerald's up.” Something very long rises out of the river."
+    ],
+    "choices": [
+      { "text": "Fight Gerald", "goto": "ferry-gerald" },
+      { "text": "Sing Gerald to sleep", "check": { "stat": "CHA", "beat": 13 },
+        "passText": "Gerald sways, yawns, and sinks back down with a contented bubble.", "failText": "Gerald hates the song. Gerald hates it a lot.",
+        "pass": "ferry-landing", "fail": "ferry-gerald" },
+      { "text": "Row like mad", "check": { "stat": "STR", "beat": 14, "roller": "all" },
+        "passText": "You leave Gerald in your wake.", "failText": "Gerald is faster.",
+        "pass": "ferry-landing", "fail": "ferry-gerald", "eachFail": [{ "damage": "d4", "to": "failed" }] }
+    ]
+  },
+
+  "ferry-gerald": {
+    "act": 2, "title": "Gerald", "art": "art/river.svg",
+    "text": ["Gerald is forty feet long and has opinions."],
+    "combat": {
+      "enemies": ["gerald"],
+      "win": "ferry-landing", "winText": "Gerald gives up and goes to sulk under a lily pad."
+    }
+  },
+
+  "ferry-landing": {
+    "act": 2, "title": "Little Mumbling Jetty", "art": "art/river.svg",
+    "text": [
+      "Pete drops you at a rickety jetty below a little village of crooked cottages. “Little Mumbling,” he says. “Nice folk. Quiet. Very quiet.” Then he poles off downstream, singing again.",
+      "Above the village, on its crag, Castle Grimspire is much closer now."
+    ],
+    "onEnter": [{ "item": "crumpet", "log": "Pete threw you a crumpet for the road." }],
+    "choices": [{ "text": "Walk up into the village", "goto": "village" }]
+  },
+
+  "woods-edge": {
+    "act": 2, "title": "The Whispering Woods", "art": "art/woods.svg",
+    "text": [
+      "The trees here lean together and whisper. As you walk in, the whispering stops. Every leaf turns towards you.",
+      "“Ooh,” says an old oak. “Newcomers. Go on then. What's the gossip?”"
+    ],
+    "whispers": [
+      { "to": { "hero": "snorri" }, "text": "You speak Tree. Badly, but you speak it. These are gossips, but they're decent gossips." }
+    ],
+    "choices": [
+      { "text": "Tell them the truth: you're going to get the Tankard back", "goto": "woods-path", "effects": [{ "flag": "baron_warned" }],
+        "after": "The trees gasp with delight. By the time you're through the wood, the whole forest knows, and so, probably, does the Baron." },
+      { "text": "Lie: you're a travelling cheese show", "check": { "stat": "CHA", "beat": 12 },
+        "passText": "The trees are thrilled. They'll be talking about the cheese show for weeks.", "failText": "“That's a LIE,” booms the oak. “Get them!”",
+        "pass": "woods-path", "fail": "woods-angry", "passEffects": [{ "flag": "cheese_cover" }] },
+      { "text": "Speak Tree", "secret": { "hero": "snorri" }, "goto": "woods-friend" },
+      { "text": "Say nothing and keep walking", "goto": "woods-angry", "after": "Trees HATE being ignored." }
+    ]
+  },
+
+  "woods-angry": {
+    "act": 2, "title": "The Trees Turn Nasty", "art": "art/woods.svg",
+    "text": ["Branches creak. Roots heave. The gossiping trees have decided you're the gossip now."],
+    "combat": {
+      "enemies": ["oak", "sapling"],
+      "win": "woods-path", "winText": "The trees go quiet and pretend nothing happened."
+    }
+  },
+
+  "woods-friend": {
+    "act": 2, "title": "Tree Talk", "art": "art/woods.svg",
+    "text": [
+      "Snorri rumbles something slow and creaky. The oak rumbles back. They're old friends within a minute.",
+      "The trees tell you everything: the Baron's goblins came through last night; there's a troll under the bridge ahead, and his riddle is always the same one, and the answer is “a bottle”."
+    ],
+    "onEnter": [{ "flag": "knows_riddle" }, { "item": "glowcap", "log": "The oak drops a Glowcap Mushroom into Snorri's hands." }],
+    "choices": [{ "text": "Thank the trees", "goto": "woods-path" }]
+  },
+
+  "woods-path": {
+    "act": 2, "title": "Camp in the Woods", "art": "art/woods.svg",
+    "text": [
+      "Night falls. You make camp in a clearing ringed with mushrooms that glow softly blue. Someone gets a fire going. Someone else burns the crumpets.",
+      "It's a good time to rest, and maybe a good time to talk."
+    ],
+    "whispers": [
+      { "to": { "hero": "honksworth" }, "text": "You dream of the golden vessel. In the dream, it's being held by someone lonely." },
+      { "to": { "hero": "granny" }, "text": "You knit the party matching scarves by the fire. Nobody asked. Everybody wears them." },
+      { "to": { "hero": "mortimer" }, "text": "The mushrooms here are full of a gentle magic. Necromancy is mostly gardening, if you think about it." },
+      { "to": { "hero": "brenda" }, "text": "You write a song about the party. It's mostly about the time you ate a key." },
+      { "to": { "hero": "glorp" }, "text": "You hold the whole party in a big warm hug while they sleep. Everyone wakes up slightly sticky and well rested." },
+      { "to": { "hero": "dave" }, "text": "You do the expenses for the trip so far. The goose has expensed eleven pond visits." },
+      { "to": { "hero": "thistle" }, "text": "You practise Wild Fizz by the fire. Fireball, confetti, confetti, confetti, a small frog. New one." },
+      { "to": { "hero": "crumbsworth" }, "text": "You bake. Nobody sees where the oven is. The bread is perfect." },
+      { "to": { "hero": "snorri" }, "text": "Kevin sits by the fire. Kevin is happy. You are happy that Kevin is happy." },
+      { "to": { "hero": "clank" }, "text": "Every shadow in the woods is a ghost. You sleep with the candle lit, and so does everyone else, because you scream if they blow it out." }
+    ],
+    "choices": [
+      { "text": "Rest by the fire", "goto": "bridge", "effects": [{ "heal": "half", "to": "all" }], "after": "You sleep well and wake up stronger." },
+      { "text": "Gather glowing mushrooms", "needs": { "talent": "arcane" }, "goto": "bridge", "effects": [{ "item": "glowcap" }, { "heal": "d6", "to": "all" }] },
+      { "text": "Keep walking through the night", "goto": "bridge", "after": "You arrive at the bridge tired but early." }
+    ]
+  },
+
+  "bridge": {
+    "act": 2, "title": "The Troll Toll", "art": "art/bridge.svg",
+    "text": [
+      "A stone bridge crosses a gorge so deep you can't hear the river at the bottom. A sign says TOLL: 20 GOLD OR RIDDLE OR FITE.",
+      "Under the bridge something shifts, and a troll the size of a cottage climbs out, wearing a toll collector's cap. “Gordo,” he says, pointing at himself. “Pay. Or riddle. Or fite. Gordo like fite.”"
+    ],
+    "textIf": [{ "needs": { "flag": "knows_riddle" }, "text": "The trees told you the answer to his riddle: a bottle." }],
+    "choices": [
+      { "text": "Pay the toll (20 gold)", "needs": { "gold": 20 }, "goto": "bridge-cross", "effects": [{ "gold": -20 }], "after": "Gordo bites each coin and waves you over." },
+      { "text": "Answer his riddle", "goto": "bridge-riddle" },
+      { "text": "Fite", "goto": "bridge-fight" },
+      { "text": "Offer Gordo a song instead", "secret": { "hero": "brenda" }, "goto": "bridge-cross", "effects": [{ "ally": "gordo" }],
+        "after": "Brenda sings Gordo a lullaby his mother used to sing. He cries enormous tears and promises to help you whenever you need him." },
+      { "text": "Hug him", "secret": { "hero": "glorp" }, "goto": "bridge-cross", "effects": [{ "ally": "gordo" }],
+        "after": "Nobody has hugged Gordo in two hundred years. He's now sticky and your friend for life." }
+    ]
+  },
+
+  "bridge-riddle": {
+    "act": 2, "title": "Gordo's Riddle", "art": "art/bridge.svg",
+    "text": ["Gordo clears his throat. It takes a while. “What has a neck but no head, and wears a cap?” He looks very pleased with himself."],
+    "textIf": [{ "needs": { "flag": "knows_riddle" }, "text": "(The trees said: a bottle.)" }],
+    "choices": [
+      { "text": "“A bottle.”", "goto": "bridge-cross", "effects": [{ "ally": "gordo" }],
+        "after": "Gordo gasps. Nobody has ever got it. He's so impressed he swears to help you whenever you need it." },
+      { "text": "“A goose.”", "goto": "bridge-fight", "after": "“WRONG,” says Gordo, “but also good answer.” He attacks anyway." },
+      { "text": "“Dave.”", "goto": "bridge-fight", "after": "Gordo considers this for a long time. “No,” he says, and attacks." },
+      { "text": "“You. Because you're wearing a cap.”", "check": { "stat": "CHA", "beat": 15 },
+        "passText": "Gordo thinks about it. He touches his cap. He touches his neck. “…Gordo allow it.”", "failText": "“Gordo HAVE head,” he says, offended.",
+        "pass": "bridge-cross", "fail": "bridge-fight" }
+    ]
+  },
+
+  "bridge-fight": {
+    "act": 2, "title": "Fite", "art": "art/bridge.svg",
+    "text": ["Gordo cracks his knuckles. The bridge shakes."],
+    "combat": {
+      "enemies": ["gordo"],
+      "win": "bridge-spare", "winText": "Gordo sits down heavily. “Ow,” he says. “Good fite.”"
+    }
+  },
+
+  "bridge-spare": {
+    "act": 2, "title": "The Troll Yields", "art": "art/bridge.svg",
+    "text": ["Gordo sits in the middle of the bridge, rubbing his head. Beside him is the toll box, heavy with two hundred years of coins."],
+    "choices": [
+      { "text": "Help him up and tell him it was a good fight", "goto": "bridge-cross", "effects": [{ "ally": "gordo" }],
+        "after": "“Friends now,” says Gordo. “Need help, shout GORDO. Gordo come.”" },
+      { "text": "Take the toll box", "goto": "bridge-cross", "effects": [{ "gold": 30 }, { "flag": "robbed_gordo" }], "after": "Gordo watches you go with big sad eyes." }
+    ]
+  },
+
+  "bridge-cross": {
+    "act": 2, "title": "Over the Gorge", "art": "art/bridge.svg",
+    "text": [
+      "On the far side of the bridge the road forks. Downhill to the left, smoke rises from a village of crooked cottages where nobody seems to be making any noise at all. Uphill to the right, the road climbs towards a goblin camp, and beyond it Castle Grimspire.",
+      "Faintly, from the village, someone is whispering “help”."
+    ],
+    "choices": [
+      { "text": "Visit the quiet village", "goto": "village" },
+      { "text": "Head straight for the goblin camp", "goto": "camp-approach" }
+    ]
+  },
+
+  "village": {
+    "act": 2, "title": "Little Mumbling", "art": "art/village.svg",
+    "text": [
+      "Little Mumbling is a pretty village where every single person is whispering. The baker whispers. The blacksmith whispers. A dog barks, very quietly.",
+      "A woman runs up and whispers urgently: “Oh, thank goodness, visitors. We're cursed. We can't speak above a whisper. It's been ten years. Please.”"
+    ],
+    "choices": [
+      { "text": "Ask what happened", "once": true, "goto": "village-story" },
+      { "text": "Lift the curse with a blessing", "needs": { "talent": "holy" }, "check": { "stat": "CHA", "beat": 13 },
+        "passText": "Light pours out of you and every villager gasps out loud.", "failText": "The blessing fizzles. Someone whispers “boo”.",
+        "pass": "village-saved", "fail": "village-cursed" },
+      { "text": "Unpick the curse with magic", "needs": { "talent": "arcane" }, "check": { "stat": "INT", "beat": 14 },
+        "passText": "The curse unravels like a knitted scarf.", "failText": "The curse unravels like a knitted scarf, then knits itself back up.",
+        "pass": "village-saved", "fail": "village-cursed" },
+      { "text": "Shout so loud the curse breaks", "secret": { "hero": "honksworth" }, "goto": "village-saved",
+        "after": "Sir Honksworth honks the loudest honk ever honked. It turns out a curse of silence is no match for a goose." },
+      { "text": "Wish them luck and move on", "goto": "camp-approach" }
+    ]
+  },
+
+  "village-story": {
+    "act": 2, "title": "Ten Years of Whispers", "art": "art/village.svg",
+    "text": [
+      "“It was the Baron,” the woman whispers. “Baron Von Crumpet, up at the castle. Every year he invites the whole village to his birthday party. And every year…” She looks guilty. “Nobody goes. He's a bit much, you see.”",
+      "“Ten years ago he was so upset he cursed us. ‘If you won't come and sing happy birthday,’ he said, ‘you won't sing anything at all.’ And now we can't.”"
+    ],
+    "onEnter": [{ "flag": "heard_birthday" }],
+    "choices": [{ "text": "Think about what to do", "goto": "village" }]
+  },
+
+  "village-cursed": {
+    "act": 2, "title": "Still Whispering", "art": "art/village.svg",
+    "text": [
+      "The curse holds. The villagers whisper their thanks anyway and press bread and a little money into your hands.",
+      "“Maybe if the Baron lifted it himself,” the woman whispers. “If he were ever happy.”"
+    ],
+    "onEnter": [{ "gold": 5 }, { "heal": "d6", "to": "all" }],
+    "choices": [{ "text": "Head up to the goblin camp", "goto": "camp-approach" }]
+  },
+
+  "village-saved": {
+    "act": 2, "title": "The Loudest Village in the Land", "art": "art/village.svg",
+    "text": [
+      "The curse shatters. For a moment nobody says anything. Then the whole village starts shouting at once: laughing, cheering, singing, arguing about whose turn it is to sing.",
+      "They throw you a feast, put you up at the inn, and give you their village horn. “Blow this,” the woman shouts (she's very excited to be able to shout), “and we'll come running. All of us. LOUDLY.”"
+    ],
+    "onEnter": [{ "ally": "villagers" }, { "item": "village-horn" }, { "heal": "full", "to": "all" }, { "flag": "heard_birthday" }],
+    "choices": [{ "text": "Head up to the goblin camp, well rested", "goto": "camp-approach" }]
+  },
+
+  "camp-approach": {
+    "act": 2, "title": "Goblin Karaoke Night", "art": "art/camp.svg",
+    "text": [
+      "The last thing between you and Castle Grimspire is a goblin camp: tents, bonfires, a stage made of crates, and about forty goblins in purple hats. It's karaoke night.",
+      "On stage, an enormous goblin with a microphone, Big Grub, is murdering a love song. The audience is too scared to boo."
+    ],
+    "textIf": [{ "needs": { "flag": "nib_spared" }, "text": "Near the front, a small goblin in a hat that says NIB is waving at you very enthusiastically." }],
+    "choices": [
+      { "text": "Sneak around the camp", "check": { "stat": "DEX", "beat": 13, "roller": "all" },
+        "passText": "You slip past in the dark.", "failText": "Someone steps on a goblin. The goblin screams. The music stops.",
+        "pass": "castle-view", "fail": "camp-fight" },
+      { "text": "Charge!", "goto": "camp-fight" },
+      { "text": "Sign up for karaoke", "goto": "camp-karaoke" },
+      { "text": "Wave back at Nib", "needs": { "flag": "nib_spared" }, "goto": "camp-friend" }
+    ]
+  },
+
+  "camp-karaoke": {
+    "act": 2, "title": "Your Turn on Stage", "art": "art/camp.svg",
+    "text": ["Big Grub hands you the microphone with a look that says: be better than me, or else. Forty goblins stare."],
+    "choices": [
+      { "text": "Give it everything", "check": { "stat": "CHA", "beat": 13 },
+        "passText": "The goblins go wild. Big Grub cries. You are carried around the camp on tiny shoulders.", "failText": "Silence. Then a single goblin throws a shoe. Then they all do.",
+        "pass": "camp-friend", "fail": "camp-booed" },
+      { "text": "Absolutely nail it", "secret": { "hero": "brenda" }, "goto": "camp-friend",
+        "after": "Brenda sings a power ballad so good that three goblins propose to her. She eats the microphone at the end. Standing ovation." },
+      { "text": "Do a magic act instead", "needs": { "hero": "thistle" }, "check": { "stat": "INT", "beat": 11, "roller": { "hero": "thistle" } },
+        "passText": "Confetti! Everywhere! Goblins LOVE confetti.", "failText": "Fireball. The stage is now on fire. Goblins also love fire, but not like this.",
+        "pass": "camp-friend", "fail": "camp-fight" }
+    ]
+  },
+
+  "camp-booed": {
+    "act": 2, "title": "Booed Off", "art": "art/camp.svg",
+    "text": ["You leave the stage under a hail of shoes, cabbages and one confused chicken. At least nobody wants to fight you. They just want you to leave."],
+    "onEnter": [{ "damage": "d4", "to": "all" }],
+    "choices": [{ "text": "Leave, with dignity", "goto": "castle-view" }]
+  },
+
+  "camp-fight": {
+    "act": 2, "title": "Goblins!", "art": "art/camp.svg",
+    "text": ["Big Grub drops the microphone. Goblins grab their forks."],
+    "combat": {
+      "enemies": ["big-grub", "goblin", "goblin"],
+      "win": "camp-won", "winText": "The goblins scatter into the dark, still humming."
+    }
+  },
+
+  "camp-won": {
+    "act": 2, "title": "The Empty Camp", "art": "art/camp.svg",
+    "text": ["The camp is yours. Among the tents you find supplies, a chewed piece of card that says CASTLE KITCHENS · ALL AREAS, and a sack of party poppers."],
+    "onEnter": [{ "item": "goblin-pass" }, { "item": "healing-draught" }, { "gold": "2d6" }],
+    "choices": [{ "text": "Climb to the castle", "goto": "castle-view" }]
+  },
+
+  "camp-friend": {
+    "act": 2, "title": "One of the Goblins", "art": "art/camp.svg",
+    "text": [
+      "The goblins take you in like family. Over burnt sausages, Big Grub explains: they only work for the Baron because he pays in cake. “He's alright,” Grub says. “Just lonely. Nobody comes to his parties.”",
+      "They give you a staff pass for the castle kitchens and promise that if it comes to a fight, they won't be on the Baron's side. They might even be on yours."
+    ],
+    "onEnter": [{ "ally": "goblins" }, { "item": "goblin-pass" }, { "flag": "heard_birthday" }, { "heal": "half", "to": "all" }],
+    "choices": [{ "text": "Climb to the castle", "goto": "castle-view" }]
+  }
+}

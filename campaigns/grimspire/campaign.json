@@ -1,0 +1,304 @@
+{
+  "format": 1,
+  "id": "grimspire",
+  "title": "The Last Pint of Grimspire",
+  "tagline": "A pub brawl, a stolen tankard, and a castle to climb.",
+  "length": "about 2 hours",
+  "players": "1–4 heroes",
+  "start": "pub-intro",
+  "startGold": 10,
+  "startItems": { "healing-draught": 1 },
+  "defeatEnding": "closing",
+  "sceneFiles": ["scenes/act1.json", "scenes/act2.json", "scenes/act3.json"],
+  "acts": {
+    "1": "The Drunken Griffin",
+    "2": "The Road to Grimspire",
+    "3": "Castle Grimspire"
+  },
+  "floors": 6,
+  "stats": ["STR", "DEX", "INT", "CHA"],
+  "statNames": { "STR": "Strength", "DEX": "Dexterity", "INT": "Intelligence", "CHA": "Charm" },
+
+  "talents": {
+    "holy":     { "name": "Holy",     "color": "#e8c050", "does": "blessings & wards" },
+    "brute":    { "name": "Brute",    "color": "#e0603a", "does": "smash & lift" },
+    "arcane":   { "name": "Arcane",   "color": "#a07aff", "does": "runes & spells" },
+    "charm":    { "name": "Charm",    "color": "#ff7aa8", "does": "talk your way in" },
+    "lockpick": { "name": "Lockpick", "color": "#7ac8ff", "does": "locks & traps" },
+    "nature":   { "name": "Nature",   "color": "#7ad07a", "does": "tracks & paths" }
+  },
+
+  "statusText": {
+    "stunned": "is stunned and just stands there",
+    "rooted": "is stuck fast to the floor",
+    "frightened": "is too scared to do anything",
+    "napping": "is having a little nap",
+    "fetching": "goes to fetch Kevin",
+    "collapsed": "puts himself back together, one bolt at a time",
+    "confused": "is very confused"
+  },
+
+  "heroes": [
+    {
+      "id": "honksworth", "name": "Sir Honksworth", "cls": "Goose · Paladin", "talent": "holy",
+      "art": "art/honksworth.svg", "hp": 26, "def": 15,
+      "stats": { "STR": 2, "DEX": 1, "INT": -1, "CHA": 3 },
+      "quirk": "No thumbs. Cannot open doors, jars or contracts.",
+      "attack": { "name": "Longsword", "dice": "d8", "stat": "STR" },
+      "abilities": [
+        { "id": "honk", "name": "Holy Honk", "uses": 1, "short": "Stun every enemy for a turn",
+          "desc": "Stuns every enemy for a turn. Once per fight.", "say": "HONK.",
+          "fx": { "kind": "status", "status": "stunned", "turns": 1, "target": "allEnemies", "text": "The whole room flinches." } },
+        { "id": "buffet", "name": "Wing Buffet", "uses": 2, "short": "Two attacks at −2",
+          "desc": "Attack twice at −2.",
+          "fx": { "kind": "attack", "dice": "d8", "stat": "STR", "times": 2, "penalty": -2 } }
+      ],
+      "fallbackAward": "Honked at all the right moments"
+    },
+    {
+      "id": "granny", "name": "Granny Grudgewick", "cls": "Human · Barbarian, age 94", "talent": "brute",
+      "art": "art/granny.svg", "hp": 30, "def": 12,
+      "stats": { "STR": 3, "DEX": -1, "INT": 1, "CHA": 0 },
+      "quirk": "Calls every enemy “dear”. Hits them anyway.",
+      "attack": { "name": "Handbag Swing", "dice": "d6", "stat": "STR" },
+      "abilities": [
+        { "id": "knit", "name": "Knit One, Purl Pain", "uses": 3, "short": "Needle strike, d10",
+          "desc": "Twin-needle strike for d10.", "say": "“Hold still, dear.”",
+          "fx": { "kind": "attack", "dice": "d10", "stat": "STR" } },
+        { "id": "rage", "name": "Rocking-Chair Rage", "uses": 1, "short": "Double damage for 2 turns, then a nap",
+          "desc": "Double damage for 2 turns, then needs a nap.", "say": "Granny's eyes go very small and very red.",
+          "fx": { "kind": "status", "status": "raging", "turns": 2, "target": "self", "text": "Granny is RAGING." } }
+      ],
+      "fallbackAward": "Called everyone “dear”"
+    },
+    {
+      "id": "mortimer", "name": "Mortimer Gloom", "cls": "Elf · Necromancer", "talent": "arcane",
+      "art": "art/mortimer.svg", "hp": 14, "def": 11,
+      "stats": { "STR": -1, "DEX": 0, "INT": 3, "CHA": -1 },
+      "quirk": "Tried to raise the dead. Raised a turnip. Has made peace with it.",
+      "attack": { "name": "Grave Bolt", "dice": "d6", "stat": "INT" },
+      "abilities": [
+        { "id": "turnip", "name": "Raise Turnip", "uses": 2, "short": "Summon a biting turnip",
+          "desc": "Summon a turnip ally (6 HP, bites for d4).", "say": "“Rise, my child.” A turnip rises.",
+          "fx": { "kind": "summon", "summon": { "name": "Undead Turnip", "hp": 6, "atk": 3, "dmg": "d4", "def": 10 } } },
+        { "id": "root", "name": "Root of All Evil", "uses": 2, "short": "Root an enemy for 2 turns",
+          "desc": "Roots an enemy in place for 2 turns.",
+          "fx": { "kind": "status", "status": "rooted", "turns": 2, "target": "enemy", "text": "Pale roots burst from the floor." } }
+      ],
+      "fallbackAward": "Raised some excellent turnips"
+    },
+    {
+      "id": "brenda", "name": "Brenda", "cls": "Mimic · Bard", "talent": "charm",
+      "art": "art/brenda.svg", "hp": 22, "def": 14,
+      "stats": { "STR": 1, "DEX": 0, "INT": 0, "CHA": 3 },
+      "quirk": "Eats any key she is handed. Sometimes gives it back.",
+      "attack": { "name": "Chomp", "dice": "d6", "stat": "STR" },
+      "abilities": [
+        { "id": "ballad", "name": "Ballad of Bites", "uses": 2, "short": "Party +2 to attack",
+          "desc": "Whole party gets +2 to attack until their next turn.", "say": "♪ Oh, the teeth of the night are a-gnashing… ♪",
+          "fx": { "kind": "status", "status": "inspired", "turns": 1, "target": "allAllies", "text": "Everyone feels inspired." } },
+        { "id": "loot", "name": "Look Like Loot", "uses": 2, "short": "Enemies ignore you",
+          "desc": "Enemies ignore you until you move. Or bite.",
+          "fx": { "kind": "status", "status": "hidden", "turns": 3, "target": "self", "text": "Brenda is just an ordinary chest. Nothing to see." } }
+      ],
+      "fallbackAward": "Sang every song she knew"
+    },
+    {
+      "id": "glorp", "name": "Glorp", "cls": "Slime · Cleric", "talent": "holy",
+      "art": "art/glorp.svg", "hp": 28, "def": 11,
+      "stats": { "STR": 1, "DEX": -1, "INT": 0, "CHA": 2 },
+      "quirk": "Everything Glorp has ever eaten is still in there.",
+      "attack": { "name": "Wet Slap", "dice": "d6", "stat": "STR" },
+      "abilities": [
+        { "id": "hug", "name": "Sticky Hug", "uses": 3, "short": "Heal an ally 2d4+2",
+          "desc": "Heal an ally 2d4+2. They are now slightly sticky.",
+          "fx": { "kind": "heal", "dice": "2d4+2", "target": "ally", "addStatus": "sticky" } },
+        { "id": "snack", "name": "Absorb Snack", "uses": 2, "short": "Swallow a weapon: half damage",
+          "desc": "Swallow an enemy's weapon. They deal half damage for 2 turns.",
+          "fx": { "kind": "status", "status": "disarmed", "turns": 2, "target": "enemy", "text": "Gulp. The weapon is inside Glorp now." } }
+      ],
+      "fallbackAward": "Hugged everyone"
+    },
+    {
+      "id": "dave", "name": "Dave", "cls": "Human · Rogue (accountant)", "talent": "lockpick",
+      "art": "art/dave.svg", "hp": 18, "def": 13,
+      "stats": { "STR": 0, "DEX": 2, "INT": 2, "CHA": 0 },
+      "quirk": "Just a guy. Took a wrong turn on the way to work in 2019.",
+      "attack": { "name": "Letter Opener", "dice": "d6", "stat": "DEX" },
+      "abilities": [
+        { "id": "audit", "name": "Audit", "uses": 2, "short": "Expose a weakness: −3 defence",
+          "desc": "Reveal an enemy's weakness. They have −3 defence for 3 turns.",
+          "fx": { "kind": "status", "status": "exposed", "turns": 3, "target": "enemy", "text": "Dave circles something in red pen." } },
+        { "id": "accounting", "name": "Creative Accounting", "uses": 1, "short": "Steal gold and a weapon",
+          "desc": "Steal gold and an enemy's weapon. Nobody can prove it.",
+          "fx": { "kind": "steal", "gold": "d6+2", "status": "disarmed", "turns": 2, "item": "healing-draught", "itemChance": 0.35 } }
+      ],
+      "fallbackAward": "Kept the receipts"
+    },
+    {
+      "id": "thistle", "name": "Thistle Fizzbang", "cls": "Gnome · Wild Wizard", "talent": "arcane",
+      "art": "art/thistle.svg", "hp": 12, "def": 12,
+      "stats": { "STR": -2, "DEX": 1, "INT": 3, "CHA": 1 },
+      "quirk": "The hat is 80% of his total height.",
+      "attack": { "name": "Zap", "dice": "d6", "stat": "INT" },
+      "abilities": [
+        { "id": "fizz", "name": "Wild Fizz", "uses": 2, "short": "11+: fireball 3d6 on all. Else confetti",
+          "desc": "Roll d20. 11 or more: a fireball hits every enemy for 3d6. 10 or less: confetti.",
+          "fx": { "kind": "gamble", "threshold": 11, "passText": "FIREBALL!", "failText": "Confetti. So much confetti. Everyone applauds.",
+                  "pass": { "kind": "damage", "dice": "3d6", "target": "allEnemies" } } },
+        { "id": "sand", "name": "Pocket Sand", "uses": 3, "short": "Blind an enemy (−5 to hit)",
+          "desc": "Blind one enemy for 2 turns. He has a lot of pocket sand.",
+          "fx": { "kind": "status", "status": "blind", "turns": 2, "target": "enemy", "text": "POCKET SAND!" } }
+      ],
+      "fallbackAward": "Made it rain confetti"
+    },
+    {
+      "id": "crumbsworth", "name": "Lady Crumbsworth", "cls": "Halfling · Duellist", "talent": "charm",
+      "art": "art/crumbsworth.svg", "hp": 22, "def": 14,
+      "stats": { "STR": 1, "DEX": 3, "INT": 0, "CHA": 1 },
+      "quirk": "Bakes a fresh baguette every long rest. Nobody knows where the oven is.",
+      "attack": { "name": "Baguette", "dice": "d6", "stat": "DEX" },
+      "abilities": [
+        { "id": "crust", "name": "Crust Strike", "uses": 3, "short": "Lunge d8, crumbs blind",
+          "desc": "Baguette lunge for d8. Crumbs in the eyes blind them for a turn.", "say": "“En garde, and en croûte!”",
+          "fx": { "kind": "attack", "dice": "d8", "stat": "DEX", "onHit": { "status": "blind", "turns": 1 } } },
+        { "id": "carb", "name": "Carb Load", "uses": 1, "short": "Eat the weapon: heal 2d6",
+          "desc": "Eat the baguette. Heal 2d6. Unarmed for the rest of the fight.",
+          "fx": { "kind": "heal", "dice": "2d6+2", "target": "self", "self": { "unarmed": 99 } } }
+      ],
+      "fallbackAward": "Never ran out of bread"
+    },
+    {
+      "id": "snorri", "name": "Snorri Twobeard", "cls": "Dwarf · Ranger", "talent": "nature",
+      "art": "art/snorri.svg", "hp": 24, "def": 13,
+      "stats": { "STR": 2, "DEX": 2, "INT": -1, "CHA": -1 },
+      "quirk": "Kevin is a rock. Snorri will fight you about this.",
+      "attack": { "name": "Shortbow", "dice": "d8", "stat": "DEX" },
+      "abilities": [
+        { "id": "kevin", "name": "Throw Kevin", "short": "d10, then fetch Kevin",
+          "desc": "Hurl Kevin for d10. Snorri spends his next turn fetching him.", "say": "“Go, Kevin!”",
+          "fx": { "kind": "attack", "dice": "d10", "stat": "STR", "self": { "fetching": 1 } } },
+        { "id": "way", "name": "Kevin Knows the Way", "uses": 2, "short": "Find a gap: −3 defence",
+          "desc": "Find the gap in an enemy's guard: −3 defence for 3 turns. Kevin gets the credit.",
+          "fx": { "kind": "status", "status": "exposed", "turns": 3, "target": "enemy", "text": "“Kevin spotted it,” says Snorri." } }
+      ],
+      "fallbackAward": "Brought Kevin home safe"
+    },
+    {
+      "id": "clank", "name": "Clank", "cls": "Haunted Armour · Guardian", "talent": "brute",
+      "art": "art/clank.svg", "hp": 32, "def": 16,
+      "stats": { "STR": 3, "DEX": -2, "INT": -1, "CHA": 0 },
+      "quirk": "Is a ghost. Is terrified of ghosts.",
+      "attack": { "name": "Gauntlet", "dice": "d8", "stat": "STR" },
+      "abilities": [
+        { "id": "clatter", "name": "Spooky Clatter", "uses": 1, "short": "Frighten all (not bosses)",
+          "desc": "Frighten every enemy into losing a turn. Bosses are unimpressed.",
+          "fx": { "kind": "status", "status": "frightened", "turns": 1, "target": "allEnemies", "notBoss": true, "text": "Clank rattles terrifyingly. Then frightens himself." } },
+        { "id": "pieces", "name": "Fall to Pieces", "uses": 2, "short": "Dodge every hit until next turn",
+          "desc": "Collapse into a heap: every hit misses until your next turn, which you spend rebuilding.",
+          "fx": { "kind": "status", "status": "collapsed", "turns": 1, "target": "self", "text": "CLATTER. Clank is now a pile." } }
+      ],
+      "fallbackAward": "Only screamed a little"
+    }
+  ],
+
+  "enemies": {
+    "bertha":       { "name": "Big Bertha, Arm-Wrestling Champion", "hp": 22, "def": 13, "atk": 4, "dmg": "d8", "verbs": ["body-slams", "arm-wrestles", "headlocks"], "note": "furious" },
+    "trench-coat":  { "name": "Two Halflings in a Trench Coat", "hp": 14, "def": 11, "atk": 3, "dmg": "d6", "verbs": ["kicks", "pokes", "trips"], "note": "arguing" },
+    "off-key-bard": { "name": "The Off-Key Bard", "hp": 10, "def": 10, "atk": 1, "dmg": "d4", "ai": "healer", "heal": "d4+1", "healText": "sings a wobbly ballad at", "verbs": ["lute-bonks"], "note": "heals foes by singing" },
+    "regular":      { "name": "Angry Regular", "hp": 9, "def": 10, "atk": 2, "dmg": "d4", "verbs": ["swings a stool at", "throws a pickled egg at"], "note": "has had a few" },
+    "goblin":       { "name": "Crumpet Goblin", "hp": 8, "def": 12, "atk": 3, "dmg": "d6", "verbs": ["stabs", "bites", "nips"], "note": "wears a purple hat" },
+    "goblin-driver":{ "name": "Goblin Cart Driver", "hp": 12, "def": 12, "atk": 3, "dmg": "d6", "verbs": ["whips", "shoves"], "note": "late for something" },
+    "big-grub":     { "name": "Big Grub, Goblin Boss", "hp": 26, "def": 13, "atk": 4, "dmg": "d8", "verbs": ["clubs", "belly-flops"], "note": "holds a microphone" },
+    "sewer-rat":    { "name": "Sewer Rat", "hp": 6, "def": 11, "atk": 3, "dmg": "d4", "verbs": ["bites", "nibbles"], "note": "squeaking" },
+    "rat-king":     { "name": "The Rat King", "hp": 22, "def": 12, "atk": 4, "dmg": "d6", "verbs": ["royally bites", "decrees at"], "note": "three rats, one crown" },
+    "gerald":       { "name": "Gerald the River Eel", "hp": 28, "def": 12, "atk": 4, "dmg": "d8", "verbs": ["wraps around", "zaps", "slimes"], "note": "very long" },
+    "sapling":      { "name": "Gossiping Sapling", "hp": 10, "def": 11, "atk": 3, "dmg": "d6", "verbs": ["whips", "rustles at"], "note": "spreading rumours" },
+    "oak":          { "name": "Grumbling Oak", "hp": 22, "def": 13, "atk": 4, "dmg": "d8", "verbs": ["thwacks", "drops an acorn on"], "note": "has heard things" },
+    "gordo":        { "name": "Gordo the Troll", "hp": 36, "def": 13, "atk": 5, "dmg": "2d6", "verbs": ["clubs", "sits on", "flicks"], "note": "wants his toll" },
+    "crumpet-guard":{ "name": "Crumpet Guard", "hp": 14, "def": 14, "atk": 4, "dmg": "d8", "verbs": ["halberds", "shield-bashes"], "note": "bored" },
+    "topiary-lion": { "name": "Topiary Lion", "hp": 28, "def": 13, "atk": 5, "dmg": "d10", "verbs": ["mauls", "pounces on"], "note": "badly overgrown" },
+    "hedge-hound":  { "name": "Hedge Hound", "hp": 8, "def": 11, "atk": 3, "dmg": "d4", "verbs": ["bites", "rustles at"], "note": "leafy" },
+    "chef":         { "name": "Chef Gristle", "hp": 28, "def": 13, "atk": 4, "dmg": "d8", "verbs": ["cleavers", "ladles", "flambés"], "note": "very cross" },
+    "pan":          { "name": "Animated Saucepan", "hp": 8, "def": 12, "atk": 3, "dmg": "d4", "verbs": ["clangs", "splashes"], "note": "boiling" },
+    "jailer":       { "name": "Jangles the Jailer", "hp": 26, "def": 14, "atk": 4, "dmg": "d8", "verbs": ["jangles", "keyring-whips"], "note": "very sleepy" },
+    "skeleton":     { "name": "Party Skeleton", "hp": 10, "def": 12, "atk": 3, "dmg": "d6", "verbs": ["rattles at", "bone-bonks"], "note": "wearing a party hat" },
+    "tome":         { "name": "Flying Tome", "hp": 8, "def": 12, "atk": 3, "dmg": "d6", "verbs": ["papercuts", "slams shut on"], "note": "overdue" },
+    "mirror":       { "name": "Mirror Dancer", "hp": 12, "def": 13, "atk": 4, "dmg": "d6", "verbs": ["twirls into", "dips"], "note": "looks like you, but smug" },
+    "baron":        { "name": "Baron Von Crumpet", "hp": 54, "def": 14, "atk": 5, "dmg": "2d4", "attacks": 2, "boss": true, "init": 2, "verbs": ["sword-swipes", "cape-whips", "lunges at"], "note": "wearing a party crown" }
+  },
+
+  "items": {
+    "healing-draught": { "name": "Healing Draught", "desc": "Tastes of cough sweets. Heals 2d4+2.", "use": { "heal": "2d4+2" }, "combat": { "kind": "heal", "dice": "2d4+2", "target": "ally" } },
+    "crumpet":         { "name": "Emergency Crumpet", "desc": "Buttered. Heals d6+1.", "use": { "heal": "d6+1" }, "combat": { "kind": "heal", "dice": "d6+1", "target": "ally" } },
+    "glowcap":         { "name": "Glowcap Mushroom", "desc": "Throw it and it bursts: 2d6 to one enemy.", "combat": { "kind": "damage", "dice": "2d6", "target": "enemy" } },
+    "rusty-key":       { "name": "Rusty Key", "desc": "Found under a table in the Drunken Griffin. Too fancy for a pub door." },
+    "half-map":        { "name": "Half a Map", "desc": "Shows the road to Grimspire. The other half has been eaten." },
+    "bar-tab":         { "name": "The Barkeep's Tab", "desc": "Mags gave it to you for supplies. The numbers are odd." },
+    "village-horn":    { "name": "Little Mumbling Horn", "desc": "Blow it and the villagers will come running." },
+    "goblin-pass":     { "name": "Goblin Staff Pass", "desc": "“CASTLE KITCHENS · ALL AREAS”. Slightly chewed." },
+    "birthday-cake":   { "name": "A Birthday Cake", "desc": "Huge. Pink. Says “HAPPY BIRTHDAY BARON” in wobbly icing." }
+  },
+
+  "clues": {
+    "smile": { "name": "The Barkeep's Smile", "desc": "During the brawl, Mags wasn't scared. She was counting money and smiling at a goblin." },
+    "tab":   { "name": "The Odd Numbers", "desc": "Mags's tab shows a payment of 500 gold to her, from ‘B. V. Crumpet’, dated last week." },
+    "key":   { "name": "Mags's Key", "desc": "The rusty key from the Drunken Griffin opens the gate of Castle Grimspire. Why would a barkeep have that?" },
+    "diary": { "name": "The Baron's Diary", "desc": "“Bought the Tankard from Mags for 500 gold. She'll stage a theft so the town won't be cross with her.”" }
+  },
+
+  "allies": {
+    "bertha":    { "name": "Big Bertha" },
+    "gordo":     { "name": "Gordo the Troll" },
+    "villagers": { "name": "The people of Little Mumbling" },
+    "goblins":   { "name": "The Crumpet Goblins" },
+    "muffin":    { "name": "Lady Muffin" }
+  },
+
+  "endings": {
+    "free-drinks": {
+      "title": "Free Drinks Forever", "kind": "HEROIC", "color": "#e8c050", "art": "art/pub.svg",
+      "text": [
+        "Baron Von Crumpet yields. You carry the Everflowing Tankard down six floors, across the moat, along the road and back through the door of the Drunken Griffin, where the whole town is waiting.",
+        "It goes back on its shelf. It glows. It pours. The Drunken Griffin names a stool after each of you, and for once nobody throws anything."
+      ]
+    },
+    "birthday": {
+      "title": "The Baron's Birthday", "kind": "THE BEST ONE", "color": "#7ad07a", "art": "art/summit.svg",
+      "text": [
+        "Baron Von Crumpet lowers his sword. Nobody, he admits, came to his birthday. Not this year, and not the last forty. He only bought the Tankard so somebody, anybody, would come and visit.",
+        "So you send for everyone. Allies you made on the road turn up with presents, Little Mumbling shouts “HAPPY BIRTHDAY” loud enough to shake the towers, and Smudge wakes up just long enough to light the candles.",
+        "The Everflowing Tankard goes back to the Drunken Griffin the next morning, a little emptier than it left."
+      ]
+    },
+    "new-management": {
+      "title": "New Management", "kind": "VILLAIN", "color": "#ff7a6a", "art": "art/castle.svg",
+      "text": [
+        "You keep the Tankard. You keep the castle. The Baron is given a small room in the gatehouse and a very small crown.",
+        "Free ale flows for everyone, as long as they bow on the way in. The town starts writing songs about you. They are not nice songs, and they are extremely catchy."
+      ]
+    },
+    "smudge": {
+      "title": "Smudge Rises", "kind": "CHAOS", "color": "#e07a3a", "art": "art/summit.svg",
+      "text": [
+        "Smudge wakes up. Smudge is small, as dragons go, but very thirsty. She drinks the Everflowing Tankard dry in one long gulp, then drinks it dry again, because it refills.",
+        "By morning she has moved into the castle, the Baron is her butler, and you are floating down the moat in a barrel, which is at least going in the right direction."
+      ]
+    },
+    "closing": {
+      "title": "Kicked Out at Closing", "kind": "DEFEAT", "color": "#a0a0a0", "art": "art/pub.svg",
+      "text": [
+        "Everything goes dark. When it comes back, it smells of stale ale. You are face-down on the floor of the Drunken Griffin, and someone has drawn moustaches on all of you.",
+        "Mags slides a bill across the bar. It is enormous. The Tankard is still gone. Maybe tomorrow."
+      ]
+    },
+    "barkeep": {
+      "title": "It Was the Barkeep", "kind": "SECRET", "color": "#7ac8ff", "art": "art/pub.svg",
+      "text": [
+        "You lay it all out on the roof: the smile, the tab, the key, the diary. The Baron goes pale, then purple. Mags sold him the Tankard for 500 gold, then staged its theft so the town would blame him instead of her.",
+        "So the Baron rides down the hill with you, Smudge on his shoulder, and you all walk into the Drunken Griffin together. Mags looks up from counting her money and drops it all.",
+        "The Tankard goes back on its shelf. The Baron gets his 500 gold back, and a birthday party. Mags gets a mop."
+      ]
+    }
+  }
+}

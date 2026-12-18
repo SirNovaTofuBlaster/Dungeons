@@ -1,0 +1,421 @@
+{
+  "castle-view": {
+    "act": 3, "floor": 0, "title": "Castle Grimspire", "art": "art/castle.svg",
+    "text": [
+      "Castle Grimspire stands on its crag against a sky the colour of a bruise. Seven towers, one of them much taller than the others, and at the very top a single window glowing gold. The Tankard.",
+      "Between you and it: a moat, six floors, and whatever the Baron keeps in a castle he lives in all alone."
+    ],
+    "textIf": [{ "needs": { "flag": "baron_warned" }, "text": "Torches are lit along every wall. The trees' gossip has reached the castle. The Baron is expecting you." }],
+    "choices": [{ "text": "Go down to the gate", "goto": "gate" }]
+  },
+
+  "gate": {
+    "act": 3, "floor": 0, "title": "The Grimspire Gate", "art": "art/castle.svg",
+    "text": [
+      "Castle Grimspire looms over the moat like a bad decision. The drawbridge is up. A sign nailed to it reads NO HAWKERS. NO HEROES. NO GEESE. High above, in the topmost window, something golden glows."
+    ],
+    "textIf": [{ "needs": { "hero": "honksworth" }, "text": "Sir Honksworth takes the sign personally." }],
+    "whispers": [
+      { "to": { "hero": "honksworth" }, "text": "A goose-shaped weathervane on the gatehouse turns to face you. It winks. You know, the way geese know things, that the password is “crumpet”." },
+      { "to": { "hero": "dave" }, "text": "There's a little side door beside the drawbridge. Cheap lock. You could do this one in your sleep, and you have, on several office stationery cupboards." }
+    ],
+    "choices": [
+      { "text": "Pick the lock on the little side door", "needs": { "talent": "lockpick" }, "check": { "stat": "DEX", "beat": 13 },
+        "passText": "Click.", "failText": "Click. Then a much louder bell.", "pass": "courtyard", "fail": "gate-alarm" },
+      { "text": "Read the glowing runes on the drawbridge", "needs": { "talent": "arcane" }, "check": { "stat": "INT", "beat": 12 },
+        "passText": "The runes spell OPEN SESAME. You say it. It opens.", "failText": "The runes spell INTRUDER, and then they spell it very loudly.",
+        "pass": "courtyard", "fail": "gate-alarm", "failEffects": [{ "damage": "d4", "to": "roller" }] },
+      { "text": "Swim the moat (it is mostly soup)", "check": { "stat": "STR", "beat": 14, "roller": "all" },
+        "passText": "You haul yourselves out, dripping minestrone.", "failText": "Halfway across you hear a bell. A guard saw the croutons move.",
+        "pass": "courtyard", "fail": "gate-alarm", "eachFail": [{ "damage": "d6", "to": "failed" }] },
+      { "text": "Pose as a delivery of treasure", "needs": { "talent": "charm" }, "check": { "stat": "CHA", "beat": 13 },
+        "passText": "The guards wave the “treasure” straight through.", "failText": "“Treasure doesn't usually talk,” says a guard.",
+        "pass": "courtyard", "fail": "gate-alarm" },
+      { "text": "Try the Rusty Key from the Drunken Griffin", "needs": { "item": "rusty-key" }, "goto": "courtyard", "effects": [{ "clue": "key" }],
+        "after": "It fits the gate perfectly. Which raises a question: why did Mags have a key to Castle Grimspire?" },
+      { "text": "Announce the travelling cheese show", "needs": { "flag": "cheese_cover" }, "goto": "courtyard",
+        "after": "“Oh, the cheese show!” says a guard. “The trees told us! Come in, come in!”" },
+      { "text": "Show the goblin staff pass", "needs": { "item": "goblin-pass" }, "goto": "courtyard", "after": "The guard squints at it, shrugs and lowers the bridge." },
+      { "text": "Shout “CRUMPET!” at the gatehouse", "secret": { "hero": "honksworth" }, "goto": "courtyard", "effects": [{ "flag": "quiet" }],
+        "after": "The drawbridge lowers in perfect silence. Nobody inside even knows you're here." }
+    ]
+  },
+
+  "gate-alarm": {
+    "act": 3, "floor": 0, "title": "Alarm!", "art": "art/castle.svg",
+    "text": ["A bell clangs. Guards in purple tabards and crumpet-shaped helmets come running across the drawbridge."],
+    "combat": {
+      "enemies": ["crumpet-guard", "crumpet-guard", { "id": "crumpet-guard", "needs": { "flag": "baron_warned" } }],
+      "win": "courtyard", "winText": "The last guard throws down his halberd and goes to have a lie down."
+    }
+  },
+
+  "courtyard": {
+    "act": 3, "floor": 1, "title": "The Topiary Courtyard", "art": "art/courtyard.svg",
+    "text": [
+      "Inside the walls is a courtyard full of hedges clipped into animals: rabbits, peacocks, a whale. In the middle is a hedge lion three times the size of a real one, very overgrown and very grumpy.",
+      "As you step onto the gravel, the lion opens its leafy eyes."
+    ],
+    "textIf": [{ "needs": { "flag": "quiet" }, "text": "Thanks to your quiet entrance, the lion is still half asleep." }],
+    "whispers": [
+      { "to": { "hero": "granny" }, "text": "That lion needs a trim. You've got your needles. You've trimmed worse. You've trimmed GRANDAD." }
+    ],
+    "choices": [
+      { "text": "Tiptoe past while it's sleepy", "needs": { "flag": "quiet" }, "goto": "courtyard-done" },
+      { "text": "Fight the lion", "goto": "courtyard-fight" },
+      { "text": "Give it a trim", "secret": { "hero": "granny" }, "goto": "courtyard-done",
+        "after": "Granny's needles flash. Thirty seconds later the lion has a neat little bob and is purring like a lawnmower." },
+      { "text": "Calm it the way you'd calm any big cat", "needs": { "talent": "nature" }, "check": { "stat": "DEX", "beat": 12 },
+        "passText": "A scratch behind the ear and it rolls over.", "failText": "It turns out it's not any big cat.",
+        "pass": "courtyard-done", "fail": "courtyard-fight" },
+      { "text": "Creep along the wall", "check": { "stat": "DEX", "beat": 14, "roller": "all" },
+        "passText": "Gravel crunches only once. The lion doesn't notice.", "failText": "Crunch. Crunch. CRUNCH. ROAR.",
+        "pass": "courtyard-done", "fail": "courtyard-fight" }
+    ]
+  },
+
+  "courtyard-fight": {
+    "act": 3, "floor": 1, "title": "Hedge Lion", "art": "art/courtyard.svg",
+    "text": ["The lion shakes itself and leaves fly everywhere. Two hedge hounds bound out to help."],
+    "combat": {
+      "enemies": ["topiary-lion", "hedge-hound", "hedge-hound"],
+      "win": "courtyard-done", "winText": "The lion slumps into a pile of very surprised shrubbery."
+    }
+  },
+
+  "courtyard-done": {
+    "act": 3, "floor": 1, "title": "Two Doors", "art": "art/courtyard.svg",
+    "text": [
+      "At the back of the courtyard are two doors. On the left, warm light and the smell of cake: the kitchens. On the right, steps spiralling down into the dark, and from somewhere below, someone singing a sad song: the dungeons.",
+      "Either way leads up, eventually."
+    ],
+    "choices": [
+      { "text": "The kitchens", "goto": "kitchens" },
+      { "text": "The dungeons", "goto": "dungeons" }
+    ]
+  },
+
+  "kitchens": {
+    "act": 3, "floor": 2, "title": "The Castle Kitchens", "art": "art/kitchen.svg",
+    "text": [
+      "The kitchens are enormous, steaming and chaotic. Saucepans stir themselves. In the middle, Chef Gristle, a man with forearms like hams and a moustache like two more hams, is piping icing onto the biggest cake you've ever seen.",
+      "“OUT!” he roars, without looking up. “Nobody in my kitchen during a BAKE!”"
+    ],
+    "whispers": [
+      { "to": { "hero": "glorp" }, "text": "There is a soup on the stove that smells like the best thing you'll ever eat. You could. You could just…" },
+      { "to": { "hero": "crumbsworth" }, "text": "His bread is terrible. You can tell from here. You could show him how it's done." }
+    ],
+    "choices": [
+      { "text": "Challenge him to a bake-off", "check": { "stat": "INT", "beat": 14 },
+        "passText": "Your sponge rises like a dream. The Chef stares at it, then at you, then weeps into his moustache.", "failText": "Your cake collapses. So does the Chef's patience.",
+        "pass": "kitchen-win", "fail": "kitchen-fight" },
+      { "text": "Show him how bread is really made", "secret": { "hero": "crumbsworth" }, "goto": "kitchen-win",
+        "after": "Lady Crumbsworth bakes a baguette so perfect the Chef has to sit down. Nobody sees where the oven is." },
+      { "text": "Eat the soup", "secret": { "hero": "glorp" }, "goto": "kitchen-win", "effects": [{ "heal": "full", "to": "glorp" }],
+        "after": "Glorp eats the whole pot of soup, and the pot. The Chef has never seen anyone love his cooking so much. He's overwhelmed." },
+      { "text": "Show the goblin staff pass", "needs": { "item": "goblin-pass" }, "goto": "kitchen-win", "after": "“Oh, you're STAFF,” the Chef says. “Why didn't you say? Grab an apron.”" },
+      { "text": "Grab the cake and run", "goto": "kitchen-fight" }
+    ]
+  },
+
+  "kitchen-fight": {
+    "act": 3, "floor": 2, "title": "Hell's Kitchen", "art": "art/kitchen.svg",
+    "text": ["The Chef raises a cleaver. Every saucepan in the room turns towards you."],
+    "combat": {
+      "enemies": ["chef", "pan", "pan"],
+      "win": "kitchen-after", "winText": "The Chef surrenders, waving a tea towel."
+    }
+  },
+
+  "kitchen-after": {
+    "act": 3, "floor": 2, "title": "The Cake", "art": "art/kitchen.svg",
+    "text": [
+      "The Chef sits on an upturned bucket. “It's for his birthday,” he mutters. “Every year I make the cake. Every year nobody comes. Every year I eat it, alone, at three in the morning.”",
+      "Behind the cake, a narrow servants' stair leads up."
+    ],
+    "onEnter": [{ "flag": "heard_birthday" }],
+    "choices": [
+      { "text": "Take the cake with you", "needs": { "noItem": "birthday-cake" }, "goto": "great-hall", "effects": [{ "item": "birthday-cake" }] },
+      { "text": "Leave the cake and take the stair", "goto": "great-hall" }
+    ]
+  },
+
+  "kitchen-win": {
+    "act": 3, "floor": 2, "title": "The Chef's Secret", "art": "art/kitchen.svg",
+    "text": [
+      "Chef Gristle wipes his eyes. “It's the Baron's birthday tomorrow,” he says. “Every year I make the cake. Every year nobody comes.” He looks at the cake. Then at you.",
+      "“Take it,” he says. “Maybe you can find someone to give it to.” He also gives you a tray of hot crumpets and points you to the servants' stair."
+    ],
+    "onEnter": [{ "flag": "heard_birthday" }, { "item": "birthday-cake" }, { "item": "crumpet", "n": 2 }],
+    "choices": [{ "text": "Up the servants' stair", "goto": "great-hall" }]
+  },
+
+  "dungeons": {
+    "act": 3, "floor": 2, "title": "The Dungeons", "art": "art/dungeon.svg",
+    "text": [
+      "The dungeons are cold and drippy. In the only occupied cell, a woman in a ballgown sits on a bench, singing sadly. A sleeping jailer, Jangles, snores in a chair beside the door, with an enormous ring of keys on his belt.",
+      "“Oh!” whispers the woman. “Visitors! I'm Lady Muffin. The Baron's sister. He locked me up for telling him the truth about his singing.”"
+    ],
+    "whispers": [
+      { "to": { "hero": "mortimer" }, "text": "Turnips are quiet, small, and can carry a key ring if they work together." },
+      { "to": { "hero": "clank" }, "text": "There are definitely ghosts down here. You can feel them. You are being very brave about it. Nobody can tell you're shaking (everyone can tell)." }
+    ],
+    "choices": [
+      { "text": "Pick the cell lock", "needs": { "talent": "lockpick" }, "check": { "stat": "DEX", "beat": 12 },
+        "passText": "The lock opens without a sound.", "failText": "The pick snaps with a PING. Jangles wakes up.", "pass": "dungeon-free", "fail": "dungeon-fight" },
+      { "text": "Bend the bars", "needs": { "talent": "brute" }, "check": { "stat": "STR", "beat": 14 },
+        "passText": "The bars bend like liquorice.", "failText": "The bars do not bend. The noise wakes Jangles.", "pass": "dungeon-free", "fail": "dungeon-fight" },
+      { "text": "Send turnips to steal the keys", "secret": { "hero": "mortimer" }, "goto": "dungeon-free",
+        "after": "Three undead turnips shuffle across the floor, unhook the keys and shuffle back. Jangles doesn't stir. Mortimer has never been prouder." },
+      { "text": "Wake the jailer and ask nicely", "check": { "stat": "CHA", "beat": 15 },
+        "passText": "Jangles is so surprised to be asked nicely he hands over the keys.", "failText": "Jangles does not like being woken up.",
+        "pass": "dungeon-free", "fail": "dungeon-fight" },
+      { "text": "Leave her and find the way up", "goto": "great-hall" }
+    ]
+  },
+
+  "dungeon-fight": {
+    "act": 3, "floor": 2, "title": "Jangles", "art": "art/dungeon.svg",
+    "text": ["Jangles lurches out of his chair, swinging a ring of keys the size of a cartwheel."],
+    "combat": {
+      "enemies": ["jailer", { "id": "skeleton", "needs": { "flag": "baron_warned" } }],
+      "win": "dungeon-free", "winText": "Jangles is asleep again. On purpose this time."
+    }
+  },
+
+  "dungeon-free": {
+    "act": 3, "floor": 2, "title": "Lady Muffin", "art": "art/dungeon.svg",
+    "text": [
+      "Lady Muffin steps out of her cell and hugs everyone. “My brother isn't evil,” she says. “He's lonely. Every year he throws himself a birthday party and every year nobody comes. This year he bought that Tankard off a barkeep, thinking free ale would finally bring people.”",
+      "“Come on. There's a secret stair behind the wine racks. It goes straight up past the hall to the library.”"
+    ],
+    "onEnter": [{ "ally": "muffin" }, { "flag": "heard_birthday" }, { "heal": "d6", "to": "all" }],
+    "choices": [
+      { "text": "Take the secret stair to the library", "goto": "library" },
+      { "text": "Go up the main stair to the great hall", "goto": "great-hall" }
+    ]
+  },
+
+  "great-hall": {
+    "act": 3, "floor": 3, "title": "The Great Hall", "art": "art/hall.svg",
+    "text": [
+      "The great hall is set for a party: one long table, a hundred chairs, a hundred paper hats. Ninety-four of the chairs are empty. The other six hold skeletons in party hats, raising goblets.",
+      "“Guests!” rattles the nearest one. “Finally! Sit, sit! We're playing Bones Down. Last one standing gets through the door.”"
+    ],
+    "whispers": [
+      { "to": { "hero": "clank" }, "text": "Skeletons. Are skeletons ghosts? They're not NOT ghosts. Your bolts are rattling." },
+      { "to": { "hero": "mortimer" }, "text": "The dead. Actual dead. Your whole career has led to this moment. You could command them." }
+    ],
+    "choices": [
+      { "text": "Play Bones Down", "check": { "stat": "STR", "beat": 12, "roller": "all" },
+        "passText": "You out-drink a skeleton. It's easier than it sounds: they don't have stomachs.", "failText": "You go down. The skeletons cheer. That's still sort of winning?",
+        "pass": "hall-win", "fail": "hall-woozy", "eachFail": [{ "damage": "d4", "to": "failed" }] },
+      { "text": "Command the dead", "secret": { "hero": "mortimer" }, "check": { "stat": "INT", "beat": 14, "roller": { "hero": "mortimer" } },
+        "passText": "The skeletons bow. For one glorious second, Mortimer is a real necromancer. Then they offer him a carrot.", "failText": "The skeletons offer Mortimer a carrot. He takes it. He's not proud.",
+        "pass": "hall-win", "fail": "hall-win" },
+      { "text": "Scream “GHOSTS!” and run", "secret": { "hero": "clank" }, "goto": "hall-win",
+        "after": "Clank screams so hard his helmet comes off. The skeletons scream too and hide under the table. You walk through." },
+      { "text": "Flip the table", "goto": "hall-fight" }
+    ]
+  },
+
+  "hall-fight": {
+    "act": 3, "floor": 3, "title": "Party Crashers", "art": "art/hall.svg",
+    "text": ["Goblets fly. The skeletons are very upset about the table."],
+    "combat": {
+      "enemies": ["skeleton", "skeleton", "skeleton"],
+      "win": "library", "winText": "The skeletons fall into neat piles, still wearing their hats."
+    }
+  },
+
+  "hall-woozy": {
+    "act": 3, "floor": 3, "title": "Bones Down", "art": "art/hall.svg",
+    "text": ["The room is spinning. The skeletons kindly carry you to the door. “Good game,” one says. “Come again. Nobody ever does.”"],
+    "choices": [{ "text": "Wobble up the stairs", "goto": "library" }]
+  },
+
+  "hall-win": {
+    "act": 3, "floor": 3, "title": "Honoured Guests", "art": "art/hall.svg",
+    "text": ["The skeletons raise a toast to you, give you a party hat each, and open the door to the library stair. One of them presses a healing draught into your hand. “For the road. We don't need it.”"],
+    "onEnter": [{ "item": "healing-draught" }],
+    "choices": [{ "text": "Up to the library", "goto": "library" }]
+  },
+
+  "library": {
+    "act": 3, "floor": 4, "title": "The Talking Library", "art": "art/library.svg",
+    "text": [
+      "The castle library is a tower of books, floor to ceiling, with ladders on wheels. The books are muttering. Some are snoring. A few flap their covers at you like angry birds.",
+      "On a desk in the middle sits a big leather book with a lock, labelled MY DIARY — PRIVATE — THIS MEANS YOU, MUFFIN."
+    ],
+    "textIf": [{ "needs": { "ally": "muffin" }, "text": "Lady Muffin rolls her eyes. “He's had that diary since he was six.”" }],
+    "whispers": [
+      { "to": { "hero": "dave" }, "text": "A library is just a ledger with ideas above its station. You know exactly where they'd file the important stuff." },
+      { "to": { "hero": "thistle" }, "text": "The diary's lock is magical. Magic locks hate surprises. You are a walking surprise." }
+    ],
+    "choices": [
+      { "text": "Open the diary", "check": { "stat": "INT", "beat": 13 },
+        "passText": "The lock clicks open.", "failText": "The diary screams. Every book in the library wakes up.",
+        "pass": "library-diary", "fail": "library-books" },
+      { "text": "Check the library's accounts", "secret": { "hero": "dave" }, "goto": "library-diary",
+        "after": "The diary key is filed under K, for Key, in the overdue fines box. Obviously." },
+      { "text": "Wild Fizz the lock", "secret": { "hero": "thistle" }, "check": { "stat": "INT", "beat": 11, "roller": { "hero": "thistle" } },
+        "passText": "The lock bursts open in a shower of sparks.", "failText": "Confetti. The books HATE confetti.",
+        "pass": "library-diary", "fail": "library-books" },
+      { "text": "Ask Lady Muffin. She knows where he hides the key.", "needs": { "ally": "muffin" }, "goto": "library-diary", "after": "“Under the cactus,” she says. “It's always under the cactus.”" },
+      { "text": "Leave it and climb on", "goto": "ballroom" }
+    ]
+  },
+
+  "library-books": {
+    "act": 3, "floor": 4, "title": "Overdue", "art": "art/library.svg",
+    "text": ["A storm of flapping books swoops down from the shelves."],
+    "combat": {
+      "enemies": ["tome", "tome", "tome"],
+      "win": "library-diary", "winText": "The last book flops onto the floor, open at a very boring page."
+    }
+  },
+
+  "library-diary": {
+    "act": 3, "floor": 4, "title": "The Baron's Diary", "art": "art/library.svg",
+    "text": [
+      "The latest entry, in big loopy handwriting:",
+      "“Dear Diary. Bought the Everflowing Tankard from Mags at the Drunken Griffin. 500 gold! She says she'll fake a robbery so the town won't be cross with HER. Free ale for everyone at my party! Surely they will come this year. SURELY. P.S. Must remember to stop cursing villages.”"
+    ],
+    "onEnter": [{ "clue": "diary" }, { "flag": "heard_birthday" }],
+    "choices": [{ "text": "Pocket the diary and climb on", "goto": "ballroom" }]
+  },
+
+  "ballroom": {
+    "act": 3, "floor": 5, "title": "The Mirror Ballroom", "art": "art/ballroom.svg",
+    "text": [
+      "The ballroom walls are covered in mirrors. When you step onto the dance floor, music starts from nowhere and your reflections step out of the glass, bow, and hold out their hands.",
+      "They want a dance. They look like they'll be very upset if they don't get one."
+    ],
+    "whispers": [
+      { "to": { "hero": "crumbsworth" }, "text": "Your reflection is holding a baguette too. Hers is stale. You are better than her in every way." }
+    ],
+    "choices": [
+      { "text": "Dance!", "check": { "stat": "DEX", "beat": 13, "roller": "all" },
+        "passText": "You dance beautifully, or at least confidently. The reflections bow and melt back into the glass.", "failText": "Somebody steps on a reflection's foot. It does not take this well.",
+        "pass": "summit-stair", "fail": "ballroom-fight" },
+      { "text": "Smash the mirrors", "needs": { "talent": "brute" }, "check": { "stat": "STR", "beat": 13 },
+        "passText": "Crash. Crash. Crash. Seven years' bad luck, but no reflections.", "failText": "You smash one. The others are now very, very angry.",
+        "pass": "summit-stair", "fail": "ballroom-fight" },
+      { "text": "Out-waltz yourself", "secret": { "hero": "crumbsworth" }, "goto": "summit-stair",
+        "after": "Lady Crumbsworth waltzes her reflection into the ground. It slinks back into the mirror, humiliated." },
+      { "text": "Fight them", "goto": "ballroom-fight" }
+    ]
+  },
+
+  "ballroom-fight": {
+    "act": 3, "floor": 5, "title": "Mirror Match", "art": "art/ballroom.svg",
+    "text": ["Your reflections twirl towards you, smug and sharp-edged."],
+    "combat": {
+      "enemies": ["mirror", "mirror", { "id": "mirror", "needs": { "partySize": 3 } }],
+      "win": "summit-stair", "winText": "The last reflection shatters into glitter."
+    }
+  },
+
+  "summit-stair": {
+    "act": 3, "floor": 5, "title": "The Last Stair", "art": "art/ballroom.svg",
+    "text": [
+      "Behind the ballroom, a narrow spiral stair winds up and up and up. Golden light spills down it. You can hear someone humming “Happy Birthday” to themselves, quite badly.",
+      "This is it. The roof."
+    ],
+    "choices": [
+      { "text": "Drink a healing draught each and get ready", "needs": { "item": "healing-draught" }, "goto": "summit", "effects": [{ "take": "healing-draught" }, { "heal": "2d4+2", "to": "all" }] },
+      { "text": "Climb", "goto": "summit" }
+    ]
+  },
+
+  "summit": {
+    "act": 3, "floor": 6, "title": "The Roof of Grimspire", "art": "art/summit.svg",
+    "text": [
+      "The roof is open to the night sky and a moon so big it looks like a joke. On a plinth in the middle, glowing, is the Everflowing Tankard. Curled up beside it, snoring smoke, is a very small dragon.",
+      "And standing in front of both, wearing a paper party crown and holding a sword, is Baron Von Crumpet. “Thieves!” he cries. “On my BIRTHDAY EVE!”"
+    ],
+    "textIf": [
+      { "needs": { "flag": "baron_warned" }, "text": "“The trees told me you were coming,” he adds. “I've been practising my sword. Twelve minutes, every day.”" },
+      { "needs": { "flag": "heard_birthday" }, "text": "You know about the birthday. Everyone on the way up has told you about the birthday." }
+    ],
+    "whispers": [
+      { "to": { "hero": "thistle" }, "text": "One Wild Fizz, right at the Baron. Fireball would end this fast. Confetti would… wake the dragon. Probably. 50/50." },
+      { "to": { "hero": "honksworth" }, "text": "The golden vessel. The lonely holder. It was a prophecy about a party." }
+    ],
+    "choices": [
+      { "text": "Attack!", "goto": "final-battle" },
+      { "text": "Light the candles on the birthday cake", "needs": { "item": "birthday-cake" }, "goto": "end:birthday", "effects": [{ "take": "birthday-cake" }] },
+      { "text": "Blow the Little Mumbling horn", "needs": { "item": "village-horn" }, "goto": "end:birthday",
+        "after": "From far below comes a roar: the whole village of Little Mumbling, running up the hill, shouting HAPPY BIRTHDAY at the top of their voices." },
+      { "text": "Ask him about his birthday", "needs": { "flag": "heard_birthday" }, "check": { "stat": "CHA", "beat": 14 },
+        "passText": "The Baron's sword droops. His lip wobbles.", "failText": "“DON'T,” he shouts, “MENTION THE BIRTHDAY.” He attacks.",
+        "pass": "end:birthday", "fail": "final-battle" },
+      { "text": "Show him the clues: he was conned too", "needs": { "clueCount": { "min": 3, "must": ["diary"] } }, "goto": "summit-mirror" },
+      { "text": "Sneak around him to the Tankard", "check": { "stat": "DEX", "beat": 15, "roller": "all" },
+        "passText": "You get your hands on the Tankard. The dragon doesn't stir.", "failText": "Someone kicks the dragon. The dragon wakes up.",
+        "pass": "summit-grab", "fail": "end:smudge" },
+      { "text": "Wild Fizz the Baron", "secret": { "hero": "thistle" }, "check": { "stat": "INT", "beat": 11, "roller": { "hero": "thistle" } },
+        "passText": "FIREBALL! The Baron's cape is on fire.", "failText": "Confetti rains down on the dragon's nose. The dragon sneezes. The dragon wakes up.",
+        "pass": "final-battle", "fail": "end:smudge", "passEffects": [{ "flag": "baron_singed" }] }
+    ]
+  },
+
+  "final-battle": {
+    "act": 3, "floor": 6, "title": "Baron Von Crumpet", "art": "art/summit.svg",
+    "text": ["The Baron sweeps his cape back and raises his sword. Two guards burst up the stairs behind him."],
+    "combat": {
+      "intro": "The final battle! Roll for initiative.",
+      "enemies": ["baron", "crumpet-guard", { "id": "crumpet-guard", "needs": { "flag": "baron_warned" } }],
+      "allyHelp": [
+        { "needs": { "flag": "baron_singed" }, "text": "The Baron's cape is still smouldering from the fireball.", "fx": { "kind": "damage", "dice": "3d6", "target": "enemy", "prefer": "boss" } },
+        { "needs": { "ally": "gordo" }, "text": "“GORDO COME!” The troll vaults the battlements and flicks the Baron across the roof.", "fx": { "kind": "damage", "dice": "2d8", "target": "enemy", "prefer": "boss" } },
+        { "needs": { "ally": "bertha" }, "text": "Big Bertha bursts out of the stairwell. “Nobody hurts my arm-wrestling partner!” She puts a guard in a headlock.", "fx": { "kind": "damage", "dice": "2d6", "target": "enemy" } },
+        { "needs": { "ally": "villagers" }, "text": "From the hill below, Little Mumbling roars. The noise rattles the Baron's armour loose.", "fx": { "kind": "status", "status": "exposed", "turns": 3, "target": "enemy", "prefer": "boss" } },
+        { "needs": { "ally": "goblins" }, "text": "A wave of goblins swarms the guards, waving party poppers.", "fx": { "kind": "status", "status": "stunned", "turns": 1, "target": "allEnemies", "notBoss": true } },
+        { "needs": { "ally": "muffin" }, "text": "Lady Muffin sings a song your mother used to sing. Everyone feels better.", "fx": { "kind": "heal", "dice": "2d4", "target": "allAllies" } }
+      ],
+      "win": "summit-victory", "lose": "end:closing",
+      "winText": "The Baron drops his sword. His party crown slips over one eye.",
+      "loseText": "The Baron's sword is the last thing you see."
+    }
+  },
+
+  "summit-victory": {
+    "act": 3, "floor": 6, "title": "The Baron Yields", "art": "art/summit.svg",
+    "text": [
+      "Baron Von Crumpet sits on the roof, sniffing. “Fine,” he says. “Take it. Take the Tankard. Nobody was going to come anyway.”",
+      "The Tankard glows on its plinth. The dragon snores. It's your call."
+    ],
+    "choices": [
+      { "text": "Take the Tankard home to the Drunken Griffin", "goto": "end:free-drinks" },
+      { "text": "Keep the Tankard. And the castle.", "goto": "end:new-management" },
+      { "text": "Invite him to the pub. It can be his birthday party.", "needs": { "flag": "heard_birthday" }, "goto": "end:birthday" },
+      { "text": "Show him the clues: he was conned too", "needs": { "clueCount": { "min": 3, "must": ["diary"] } }, "goto": "summit-mirror" }
+    ]
+  },
+
+  "summit-grab": {
+    "act": 3, "floor": 6, "title": "The Tankard Is Yours", "art": "art/summit.svg",
+    "text": [
+      "The Everflowing Tankard is warm in your hands and heavier than it looks. The Baron spins round. “Put. That. Down,” he says, but his voice cracks.",
+      "Nobody is stopping you. What now?"
+    ],
+    "choices": [
+      { "text": "Run for it, all the way home", "goto": "end:free-drinks" },
+      { "text": "Keep it. Claim the castle while you're at it.", "goto": "end:new-management" },
+      { "text": "Hand it back and ask him why", "needs": { "flag": "heard_birthday" }, "goto": "end:birthday" },
+      { "text": "Show him the clues: he was conned too", "needs": { "clueCount": { "min": 3, "must": ["diary"] } }, "goto": "summit-mirror" }
+    ]
+  },
+
+  "summit-mirror": {
+    "act": 3, "floor": 6, "title": "Conned", "art": "art/summit.svg",
+    "text": [
+      "You lay it all out: the diary, the payment on the tab, the key that fits his gate, the smile behind the bar. The Baron reads it twice. Then a third time.",
+      "“She SOLD it to me,” he whispers. “And then she told the whole town I STOLE it.” He stands up. His party crown falls off. He doesn't pick it up."
+    ],
+    "choices": [
+      { "text": "“Let's go and have a word with Mags. Together.”", "goto": "end:barkeep" }
+    ]
+  }
+}

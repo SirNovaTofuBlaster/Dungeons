@@ -1,0 +1,277 @@
+{
+  "pub-intro": {
+    "act": 1, "title": "Last Orders", "art": "art/pub.svg",
+    "text": [
+      "Rain hammers the windows of the Drunken Griffin, the busiest, loudest and stickiest pub in the town of Grimsby-under-Spire.",
+      "Behind the bar, on a shelf all of its own, sits the town's pride: the Everflowing Tankard. It glows a soft gold, and it never, ever runs dry. Mags the barkeep polishes it twice an hour and charges extra for anyone who looks at it.",
+      "You've each come in from the rain for your own reasons. None of you know each other. Not yet."
+    ],
+    "whispers": [
+      { "to": { "hero": "honksworth" }, "text": "You came here because a prophecy said “seek the golden vessel that never empties”. You assumed it meant a bird bath. The Tankard is giving you a very strong feeling instead." },
+      { "to": { "hero": "granny" }, "text": "You're here for your Thursday sherry. It's Tuesday. Nobody needs to know." },
+      { "to": { "hero": "mortimer" }, "text": "You're hiding from the Necromancers' Guild. They want their robe back. You've also hidden three turnips in it." },
+      { "to": { "hero": "brenda" }, "text": "You were booked to play here tonight. Mags booked you thinking you were a treasure chest she could keep the takings in. Surprise." },
+      { "to": { "hero": "glorp" }, "text": "You followed a delicious smell in. It's the cheese and onion crisps. It's always the cheese and onion crisps." },
+      { "to": { "hero": "dave" }, "text": "You were looking for the bus stop. That was four years ago. You've built a life here now, of sorts. You notice Mags is using two different ledgers." },
+      { "to": { "hero": "thistle" }, "text": "You're celebrating: you cast a spell today that was only 40% confetti. Personal best." },
+      { "to": { "hero": "crumbsworth" }, "text": "You're here to challenge someone, anyone, to a duel. You've brought a fresh baguette for it." },
+      { "to": { "hero": "snorri" }, "text": "Kevin wanted to come. Kevin always wants to come. Kevin is enjoying a small sherry." },
+      { "to": { "hero": "clank" }, "text": "You're here because pubs are full of living people and therefore not ghosts. You've sat in the corner where the suit of armour usually goes. Nobody has noticed." }
+    ],
+    "choices": [
+      { "text": "Order a drink and keep your head down", "goto": "pub-ordering" },
+      { "text": "Challenge Big Bertha to an arm-wrestle", "check": { "stat": "STR", "beat": 14 },
+        "passText": "Bertha's arm hits the table so hard the glasses jump.", "failText": "Your arm hits the table so hard you see stars.",
+        "pass": "pub-armwrestle-win", "fail": "pub-armwrestle-lose",
+        "failEffects": [{ "damage": "d4", "to": "roller" }] },
+      { "text": "Ask the Off-Key Bard to play something nice", "goto": "pub-bard" },
+      { "text": "Challenge the entire pub to a duel", "secret": { "hero": "crumbsworth" }, "goto": "brawl-start",
+        "after": "Lady Crumbsworth stands on a table and slaps a regular with a baguette. That does it.",
+        "effects": [{ "flag": "crumb_started_it" }] }
+    ]
+  },
+
+  "pub-ordering": {
+    "act": 1, "title": "A Quiet Pint", "art": "art/pub.svg",
+    "text": [
+      "Mags pours your drinks with one eye on the door. She keeps glancing at the window, then at the Tankard, then at the window again.",
+      "A small purple hat bobs past the glass outside. Mags smiles, very briefly, then goes back to looking worried."
+    ],
+    "whispers": [
+      { "to": { "talent": "lockpick" }, "text": "Two ledgers. One says “PUB”. The other just says “£££”. The second one is much thicker." }
+    ],
+    "choices": [
+      { "text": "Watch Mags more closely", "check": { "stat": "INT", "beat": 13 },
+        "passText": "She waves at the purple hat outside. It waves back.", "failText": "You get distracted by a pickled egg.",
+        "pass": "brawl-start", "fail": "brawl-start", "passEffects": [{ "flag": "suspicious" }] },
+      { "text": "Buy a Healing Draught from the shelf (5 gold)", "needs": { "gold": 5 }, "once": true, "goto": "pub-ordering",
+        "effects": [{ "gold": -5 }, { "item": "healing-draught" }] },
+      { "text": "Enjoy your drink", "goto": "brawl-start" }
+    ]
+  },
+
+  "pub-armwrestle-win": {
+    "act": 1, "title": "The Champion Falls", "art": "art/pub.svg",
+    "text": [
+      "The pub goes silent. Big Bertha stares at her own hand on the table as if it belongs to somebody else. Then she laughs, a laugh like a barrel rolling down stairs, and slaps your back.",
+      "“Nobody's beaten me since the war,” she says. “Which war? ALL of them. You're alright.”"
+    ],
+    "onEnter": [{ "flag": "bertha_friend" }, { "ally": "bertha" }],
+    "choices": [
+      { "text": "Buy Bertha a drink", "needs": { "gold": 3 }, "goto": "brawl-start", "effects": [{ "gold": -3 }] },
+      { "text": "Take a bow", "goto": "brawl-start" }
+    ]
+  },
+
+  "pub-armwrestle-lose": {
+    "act": 1, "title": "Arm, Meet Table", "art": "art/pub.svg",
+    "text": [
+      "Big Bertha doesn't even put her drink down. Your arm goes over like a felled tree and the whole pub cheers.",
+      "“Better luck next time, little one,” she says, and ruffles your hair, or feathers, or lid, or helmet."
+    ],
+    "choices": [
+      { "text": "Nurse your pride", "goto": "brawl-start" },
+      { "text": "Demand a rematch", "goto": "brawl-start", "after": "Bertha cracks her knuckles. Someone else cracks a chair over someone's head. Here we go." }
+    ]
+  },
+
+  "pub-bard": {
+    "act": 1, "title": "A Song for the Griffin", "art": "art/pub.svg",
+    "text": [
+      "The Off-Key Bard bows deeply, tunes his lute (this makes it worse) and launches into “The Ballad of the Brave Little Lamp”, a song with forty-one verses, none of them in the same key.",
+      "Glasses crack. A dog outside howls in protest. The regulars start to look dangerous."
+    ],
+    "choices": [
+      { "text": "Join in and save the song", "needs": { "talent": "charm" }, "check": { "stat": "CHA", "beat": 12 },
+        "passText": "Your harmony drags the song, kicking and screaming, into tune. The bard weeps with joy.", "failText": "Now there are two bad singers.",
+        "pass": "brawl-start", "fail": "brawl-start", "passEffects": [{ "flag": "bard_friend" }] },
+      { "text": "Duet. Obviously.", "secret": { "hero": "brenda" }, "goto": "brawl-start",
+        "after": "Brenda's lid opens and the most beautiful voice anyone has heard comes out of it. The bard is now her biggest fan.",
+        "effects": [{ "flag": "bard_friend" }] },
+      { "text": "Request a shorter song", "goto": "brawl-start", "after": "He plays it twice as fast. It does not help." }
+    ]
+  },
+
+  "brawl-start": {
+    "act": 1, "title": "The Tankard Flies", "art": "art/pub.svg",
+    "text": [
+      "A tankard sails through the air. Nobody saw who threw it. It bounces off a regular's head, ricochets off the chandelier and lands in the soup.",
+      "For one perfect second the Drunken Griffin is silent. Then the whole pub erupts into a brawl."
+    ],
+    "textIf": [
+      { "needs": { "flag": "crumb_started_it" }, "text": "To be fair, Lady Crumbsworth did start it." },
+      { "needs": { "flag": "suspicious" }, "text": "You notice that Mags ducks behind the bar a full second before the first tankard flew." }
+    ],
+    "whispers": [
+      { "to": { "hero": "clank" }, "text": "There's a corner by the fireplace where people expect a suit of armour to stand. You could just… stand there." },
+      { "to": { "hero": "granny" }, "text": "You raised eleven children and forty grandchildren. You have The Voice." }
+    ],
+    "choices": [
+      { "text": "Fight!", "goto": "brawl" },
+      { "text": "Slip under the tables and watch the room", "check": { "stat": "DEX", "beat": 12 },
+        "passText": "You slide under a table unseen.", "failText": "You slide under a table straight into Big Bertha's boots.",
+        "pass": "brawl-watch", "fail": "brawl" },
+      { "text": "Talk the whole pub down", "needs": { "talent": "charm" }, "check": { "stat": "CHA", "beat": 15 },
+        "passText": "Somehow, it works.", "failText": "Someone throws a pie at you mid-sentence.",
+        "pass": "brawl-calm", "fail": "brawl" },
+      { "text": "Use The Voice", "secret": { "hero": "granny" }, "goto": "brawl-calm",
+        "after": "“EVERYBODY. SIT. DOWN.” Every single person in the pub sits down, including two who were already sitting." },
+      { "text": "Stand very still in the armour corner", "secret": { "hero": "clank" }, "goto": "brawl-watch",
+        "after": "Clank stands perfectly still. Three people hang their coats on him." }
+    ]
+  },
+
+  "brawl": {
+    "act": 1, "title": "The Brawl at the Drunken Griffin", "art": "art/pub.svg",
+    "text": ["Stools fly. Tables flip. Somebody is swinging a whole leg of ham."],
+    "combat": {
+      "intro": "The brawl is on! Roll for initiative.",
+      "enemies": [
+        { "id": "bertha", "unless": { "flag": "bertha_friend" } },
+        { "id": "regular", "needs": { "flag": "bertha_friend" } },
+        "trench-coat",
+        { "id": "off-key-bard", "unless": { "flag": "bard_friend" } },
+        { "id": "regular", "needs": { "flag": "bard_friend" } }
+      ],
+      "allyHelp": [
+        { "needs": { "ally": "bertha" }, "text": "Big Bertha wades in on your side, picks up an Angry Regular and puts him on a coat hook.", "fx": { "kind": "damage", "dice": "2d6", "target": "enemy" } }
+      ],
+      "win": "brawl-after", "lose": "brawl-lost",
+      "winText": "The last brawler slides down the wall with a little sigh."
+    }
+  },
+
+  "brawl-lost": {
+    "act": 1, "title": "Out Cold", "art": "art/pub.svg",
+    "text": [
+      "You wake up in the alley behind the pub, in the rain, in a puddle, holding someone else's shoe.",
+      "Mags drags you back inside by the collar. “Can't have you dying on the step,” she says. “It puts people off their crisps.” Your purse feels lighter."
+    ],
+    "onEnter": [{ "heal": "half" }, { "gold": -5 }],
+    "choices": [{ "text": "Stagger back in", "goto": "brawl-after" }]
+  },
+
+  "brawl-calm": {
+    "act": 1, "title": "An Uneasy Peace", "art": "art/pub.svg",
+    "text": [
+      "The brawl stops before it really starts. Chairs are put back. Someone apologises to the soup.",
+      "Mags looks almost disappointed. She keeps glancing at the window."
+    ],
+    "onEnter": [{ "gold": 5, "log": "Grateful regulars tip you 5 gold." }],
+    "choices": [{ "text": "Have a look around", "goto": "brawl-after" }]
+  },
+
+  "brawl-watch": {
+    "act": 1, "title": "From Under the Table", "art": "art/pub.svg",
+    "text": [
+      "From your hiding spot you watch the whole brawl unfold, and you notice something odd.",
+      "Mags isn't hiding behind the bar. She's crouched behind it, counting a fat bag of gold coins, and smiling at the window, where a goblin in a purple hat gives her a thumbs up."
+    ],
+    "onEnter": [{ "clue": "smile" }],
+    "choices": [{ "text": "Crawl out when it's over", "goto": "brawl-after" }]
+  },
+
+  "brawl-after": {
+    "act": 1, "title": "Last Ones Standing", "art": "art/pub.svg",
+    "text": [
+      "When the dust settles, the Drunken Griffin is wrecked and almost empty. Everyone else has either gone home or gone to sleep on the floor.",
+      "That leaves you: the last ones standing, looking at each other across the wreckage. Now's a good time for introductions.",
+      "Something glints under an upturned table: an old iron key, far too fancy for a pub door."
+    ],
+    "onEnter": [{ "item": "rusty-key" }],
+    "whispers": [
+      { "to": { "hero": "snorri" }, "text": "Kevin has found a coin purse under the bar. Kevin is a very good rock." },
+      { "to": { "hero": "glorp" }, "text": "During the brawl you ate four bags of crisps, a fork and something that might have been a small hat. You feel great." }
+    ],
+    "choices": [
+      { "text": "Shake hands (or wings, or lids) and agree to stick together", "goto": "theft" },
+      { "text": "Let Kevin show everyone what he found", "secret": { "hero": "snorri" }, "goto": "theft", "effects": [{ "gold": 12 }] },
+      { "text": "Help Mags tidy up", "goto": "theft", "effects": [{ "item": "crumpet" }], "after": "Mags gives you an Emergency Crumpet for your trouble. She seems twitchy." }
+    ]
+  },
+
+  "theft": {
+    "act": 1, "title": "The Goblins Strike", "art": "art/pub.svg",
+    "text": [
+      "The lanterns flicker and go out. In the dark, something giggles.",
+      "When the lights come back, a dozen tiny goblins in purple hats are pouring out of the chimney, the windows and the cupboard under the stairs. Two of them have the Everflowing Tankard. “Property of Baron Von Crumpet!” one squeaks, and they run for the door."
+    ],
+    "choices": [
+      { "text": "Grab the nearest goblin", "check": { "stat": "DEX", "beat": 13 },
+        "passText": "You catch one by the hat. It's very cross about this.", "failText": "You grab a hat. The goblin is no longer in it.",
+        "pass": "theft-caught", "fail": "theft-escaped" },
+      { "text": "Hurl a spell after them", "needs": { "talent": "arcane" }, "check": { "stat": "INT", "beat": 13 },
+        "passText": "Your spell snags the last goblin by the ankle.", "failText": "A burst of confetti fills the room. The goblins are delighted and gone.",
+        "pass": "theft-caught", "fail": "theft-escaped" },
+      { "text": "Block the door with your body", "needs": { "talent": "brute" }, "check": { "stat": "STR", "beat": 12 },
+        "passText": "Goblins bounce off you like hail off a shed. You catch one.", "failText": "They go between your legs.",
+        "pass": "theft-caught", "fail": "theft-escaped" },
+      { "text": "Let them go. There are a lot of them, and they're tiny.", "goto": "theft-escaped" }
+    ]
+  },
+
+  "theft-caught": {
+    "act": 1, "title": "Nib", "art": "art/pub.svg",
+    "text": [
+      "Your prisoner is a goblin about the size of a teapot. His purple hat says NIB in stitched letters. “Baron Von Crumpet's Retrieval Service,” he says. “We retrieve things. I'm on minimum wage.”",
+      "He explains that the Baron lives in Castle Grimspire, up on the crag north of town, and that the Baron “paid fair and square” for the Tankard. He's not sure who to."
+    ],
+    "whispers": [
+      { "to": { "talent": "lockpick" }, "text": "Nib keeps glancing at Mags whenever he says “paid”." }
+    ],
+    "choices": [
+      { "text": "Ask Nib about the castle", "once": true, "goto": "theft-caught", "effects": [{ "flag": "knows_stair" }],
+        "after": "“There's a secret stair behind the dungeons,” Nib says. “Goes all the way up. Don't tell anyone I told you. Don't tell ANYONE I'm on minimum wage.”" },
+      { "text": "Let Nib go", "goto": "mags-offer", "effects": [{ "flag": "nib_spared" }], "after": "Nib bows so low his hat falls off. “I won't forget this,” he says. He probably will." },
+      { "text": "Hand Nib over to Mags", "goto": "mags-offer", "after": "Mags locks Nib in the broom cupboard. You hear sobbing, then the sound of a broom being eaten." }
+    ]
+  },
+
+  "theft-escaped": {
+    "act": 1, "title": "Gone in the Night", "art": "art/pub.svg",
+    "text": [
+      "The goblins vanish into the rain, giggling. You hear a cart rattling away up the north road, and then nothing but the rain.",
+      "Mags slumps against the empty shelf. “The Tankard,” she wails. “Oh, the Tankard.” It's a very good wail. Almost rehearsed."
+    ],
+    "choices": [{ "text": "Ask Mags what happens now", "goto": "mags-offer" }]
+  },
+
+  "mags-offer": {
+    "act": 1, "title": "Mags Makes an Offer", "art": "art/pub.svg",
+    "text": [
+      "Mags pours you all a drink on the house, which has never happened before. “Baron Von Crumpet,” she spits. “Castle Grimspire. He's wanted that Tankard for years.”",
+      "“Bring it back, and you'll drink free here forever. Here's half a map of the road, and put anything you need on my tab.” She hands you a crumpled bill with her name on it, and a map with one half eaten.",
+      "Outside, the rain is stopping. Grimspire is a long way north, and there are three ways to get there."
+    ],
+    "onEnter": [{ "item": "bar-tab" }, { "item": "half-map" }],
+    "whispers": [
+      { "to": { "hero": "dave" }, "text": "That tab. You can't help yourself. You have to look at the numbers." }
+    ],
+    "choices": [
+      { "text": "Audit the tab", "secret": { "hero": "dave" }, "once": true, "goto": "mags-offer", "effects": [{ "clue": "tab" }],
+        "after": "At the bottom, in tiny writing: “RECEIVED, 500 gold, from B. V. Crumpet. For the item. Theft to be arranged.” Dave adds it to his notes. Dave always adds it to his notes." },
+      { "text": "Read the small print on the tab", "once": true, "check": { "stat": "INT", "beat": 15 },
+        "passText": "There's a payment of 500 gold to Mags, from “B. V. Crumpet”, dated last week. Odd.", "failText": "It's mostly crisps.",
+        "pass": "mags-offer", "fail": "mags-offer", "passEffects": [{ "clue": "tab" }] },
+      { "text": "Stock up on Healing Draughts (8 gold each)", "needs": { "gold": 8 }, "goto": "mags-offer",
+        "effects": [{ "gold": -8 }, { "item": "healing-draught" }] },
+      { "text": "Set off for Grimspire", "goto": "road-choice" }
+    ]
+  },
+
+  "road-choice": {
+    "act": 1, "title": "Three Roads North", "art": "art/road.svg",
+    "text": [
+      "Outside the Drunken Griffin the town is wet and quiet. Your half-map shows three ways to Castle Grimspire:",
+      "The King's Road, where fresh cart tracks lead north into the dark. The old sewers, which run under the hills and come out near the troll bridge. Or the river, where Old Wet Pete runs a ferry upstream to the village of Little Mumbling, for a price."
+    ],
+    "choices": [
+      { "text": "Chase the goblin cart up the King's Road", "goto": "cart-chase" },
+      { "text": "Take the old sewers", "goto": "sewers" },
+      { "text": "Hire Old Wet Pete's ferry (15 gold)", "needs": { "gold": 15 }, "goto": "ferry", "effects": [{ "gold": -15 }] },
+      { "text": "Haggle with Old Wet Pete (5 gold)", "needs": [{ "talent": "charm" }, { "gold": 5 }], "check": { "stat": "CHA", "beat": 12 },
+        "passText": "Pete agrees to 5 gold and a song.", "failText": "Pete charges you 15 and calls you a landlubber.",
+        "pass": "ferry", "fail": "ferry", "passEffects": [{ "gold": -5 }], "failEffects": [{ "gold": -15 }] }
+    ]
+  }
+}
